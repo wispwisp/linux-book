@@ -33,6 +33,9 @@ if command -v mutool >/dev/null; then
         ok "long code line present in PDF"; else fail "long code line present in PDF"; fi
 fi
 
+if ! grep -q 'Overfull .hbox' "$BUILD_DIR/book.log"; then
+    ok "no Overfull hbox (long code line wrapped)"; else fail "no Overfull hbox (long code line wrapped)"; grep 'Overfull .hbox' "$BUILD_DIR/book.log" | head -3; fi
+
 # 4. bad glyph fails
 out="$(BUILD_DIR="$ROOT/build/test-bad" "$ROOT/scripts/build-pdf.sh" --summary "$FX/SUMMARY-bad-glyph.md" 2>&1)"; rc=$?
 if [ $rc -ne 0 ] && grep -q "Missing character" <<<"$out"; then
@@ -43,6 +46,10 @@ out="$(python3 "$ROOT/scripts/chapter_stats.py" "$FX/part-1/good.md" 2>&1)"
 if grep -q 'overview=' <<<"$out"; then ok "chapter_stats prints overview="; else fail "chapter_stats prints overview= ($out)"; fi
 if python3 "$ROOT/scripts/chapter_stats.py" --require "$FX/part-1/good.md" >/dev/null 2>&1; then
     fail "chapter_stats --require rejects short chapter"; else ok "chapter_stats --require rejects short chapter"; fi
+
+# 6. chapter_stats word counting ignores table rules and link URLs
+out="$(python3 "$ROOT/scripts/chapter_stats.py" "$FX/part-1/stats.md" 2>&1)"
+if grep -q '^words=9 ' <<<"$out"; then ok "chapter_stats counts words correctly"; else fail "chapter_stats counts words correctly ($out)"; fi
 
 rm -f "$ROOT/build-test.log"
 echo; [ $fails -eq 0 ] && echo "ALL PASSED" || echo "$fails FAILED"

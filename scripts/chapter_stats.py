@@ -41,7 +41,10 @@ def main():
     if as_text:
         print(text)
         return
-    words = len(re.findall(r"[\w'-]+", text))
+    # drop link/image targets and bare URLs, then count tokens starting with a letter/digit
+    counted = re.sub(r"\]\([^)]*\)", "]", text)
+    counted = re.sub(r"https?://\S+", " ", counted)
+    words = len(re.findall(r"\w[\w'-]*", counted))
     labs = len(re.findall(r"^###\s+Лабораторная работа", raw, re.M))
     overview = bool(re.search(r"^##\s+Общая картина\s*$", raw, re.M))
     print(f"words={words} labs={labs} overview={'yes' if overview else 'no'}")
