@@ -13,7 +13,7 @@
 
 - [Процессы](part-2-processes/05-processes.md)
 - [Потоки](part-2-processes/06-threads.md)
-- [Планировщик]()
+- [Планировщик](part-2-processes/07-scheduler.md)
 - [Сигналы]()
 
 # Часть III. Память
