@@ -1,0 +1,6 @@
+# gen_init_cpio description of our initramfs (format: see usr/gen_init_cpio.c).
+# type  name           [source]          mode uid gid [type maj min]
+dir     /dev                             0755 0   0
+nod     /dev/console                     0600 0   0   c 5 1
+dir     /root                            0700 0   0
+file    /init          build/init        0755 0   0

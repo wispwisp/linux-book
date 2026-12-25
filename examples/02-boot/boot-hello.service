@@ -1,0 +1,16 @@
+# A minimal service that runs once per boot, after the network is up
+# and before the login prompt. Install: copy to /etc/systemd/system/,
+# then "systemctl enable boot-hello.service".
+[Unit]
+Description=Say hello once the system is booted
+Wants=network-online.target
+After=network-online.target
+Before=getty.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/echo "boot-hello: system is up"
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
