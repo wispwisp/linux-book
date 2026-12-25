@@ -58,6 +58,12 @@ out="$(BUILD_DIR="$ROOT/build/test-over" "$ROOT/scripts/build-pdf.sh" --summary 
 if [ $rc -ne 0 ] && grep -q 'Overfull .hbox > 10pt' <<<"$out" && grep -q 'lines [0-9]' <<<"$out" && grep -q 'text:' <<<"$out"; then
     ok "build-pdf fails on Overfull > 10pt with excerpt"; else fail "build-pdf fails on Overfull > 10pt with excerpt (rc=$rc)"; echo "$out" | tail -8; fi
 
+# 3c. TOC with 5-digit pages and X.12.12 numbers does not overflow
+out="$(BUILD_DIR="$ROOT/build/test-toc" "$ROOT/scripts/build-pdf.sh" --summary "$FX/SUMMARY-toc.md" 2>&1)"; rc=$?
+if [ $rc -eq 0 ] && ! grep -q 'Overfull .hbox' "$ROOT/build/test-toc/book.log" \
+   && grep -q 'subsection' "$ROOT/build/test-toc/book.tex" 2>/dev/null; then
+    ok "TOC wide numbers/pages fit"; else fail "TOC wide numbers/pages fit (rc=$rc)"; echo "$out" | tail -8; fi
+
 # 4. bad glyph fails
 out="$(BUILD_DIR="$ROOT/build/test-bad" "$ROOT/scripts/build-pdf.sh" --summary "$FX/SUMMARY-bad-glyph.md" 2>&1)"; rc=$?
 if [ $rc -ne 0 ] && grep -q "Missing character" <<<"$out"; then
