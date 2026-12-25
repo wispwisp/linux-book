@@ -47,6 +47,17 @@ if grep -q 'allowbreak' "$BUILD_DIR/book.tex" && grep -q 'CONFIG' "$BUILD_DIR/bo
 if grep -qF 'hbox > 10pt' "$ROOT/scripts/build-pdf.sh"; then
     ok "build-pdf has Overfull guard"; else fail "build-pdf has Overfull guard"; fi
 
+if grep -qF 'a\textless{}b\textgreater{}\textbar{}c\textquotedbl{}d\textquotesingle{}' "$BUILD_DIR/book.tex" \
+   && grep -qF '\textasciitilde{}\^{}\%\$\#' "$BUILD_DIR/book.tex" \
+   && grep -qF '\&\{\}\textbackslash{}' "$BUILD_DIR/book.tex" \
+   && grep -qF '\textless{}\textless{}\ \textgreater{}\textgreater{}' "$BUILD_DIR/book.tex"; then
+    ok "inline code specials escaped"; else fail "inline code specials escaped"; fi
+
+# 3b. guard fails the build on a real overfull > 10pt and names the text
+out="$(BUILD_DIR="$ROOT/build/test-over" "$ROOT/scripts/build-pdf.sh" --summary "$FX/SUMMARY-overfull.md" 2>&1)"; rc=$?
+if [ $rc -ne 0 ] && grep -q 'Overfull .hbox > 10pt' <<<"$out" && grep -q 'lines [0-9]' <<<"$out" && grep -q 'text:' <<<"$out"; then
+    ok "build-pdf fails on Overfull > 10pt with excerpt"; else fail "build-pdf fails on Overfull > 10pt with excerpt (rc=$rc)"; echo "$out" | tail -8; fi
+
 # 4. bad glyph fails
 out="$(BUILD_DIR="$ROOT/build/test-bad" "$ROOT/scripts/build-pdf.sh" --summary "$FX/SUMMARY-bad-glyph.md" 2>&1)"; rc=$?
 if [ $rc -ne 0 ] && grep -q "Missing character" <<<"$out"; then
