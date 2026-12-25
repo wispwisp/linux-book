@@ -41,6 +41,12 @@ fi
 if [ -f "$BUILD_DIR/book.log" ] && ! grep -q 'Overfull .hbox' "$BUILD_DIR/book.log"; then
     ok "no Overfull hbox (long code line wrapped)"; else fail "no Overfull hbox (long code line wrapped; book.log missing or has Overfull)"; grep 'Overfull .hbox' "$BUILD_DIR/book.log" 2>/dev/null | head -3; fi
 
+if grep -q 'allowbreak' "$BUILD_DIR/book.tex" && grep -q 'CONFIG' "$BUILD_DIR/book.tex" \
+   && ! grep -E 'Overfull .hbox \(([5-9]|[1-9][0-9])' "$BUILD_DIR/book.log" >/dev/null; then
+    ok "long inline code wraps (no Overfull > 5pt)"; else fail "long inline code wraps (no Overfull > 5pt)"; grep 'Overfull .hbox' "$BUILD_DIR/book.log" | head -3; fi
+if grep -qF 'hbox > 10pt' "$ROOT/scripts/build-pdf.sh"; then
+    ok "build-pdf has Overfull guard"; else fail "build-pdf has Overfull guard"; fi
+
 # 4. bad glyph fails
 out="$(BUILD_DIR="$ROOT/build/test-bad" "$ROOT/scripts/build-pdf.sh" --summary "$FX/SUMMARY-bad-glyph.md" 2>&1)"; rc=$?
 if [ $rc -ne 0 ] && grep -q "Missing character" <<<"$out"; then

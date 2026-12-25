@@ -39,5 +39,16 @@ if grep -q "Missing character" book.log; then
     echo "build-pdf: FAILED: Missing character (glyph not in font), see above" >&2
     exit 1
 fi
+# Guard: text running past the right margin. Log line numbers refer to book.tex
+# (chapter writers: grep the quoted text in src/).
+over="$(awk '/^Overfull \\hbox \(/ { w=$3; gsub(/[(]/,"",w); if (w+0 > 10) { print; getline; print "    text: " substr($0,1,100) } }' book.log)"
+if [ -n "$over" ]; then
+    n="$(grep -c '^Overfull' <<<"$over")"
+    echo "build-pdf: FAILED: $n Overfull \\hbox > 10pt (text runs past the right margin):" >&2
+    sed 's/^/  /' <<<"$over" >&2
+    echo "  (\"lines N--M\" are lines of $BUILD/book.tex, the text excerpt shows what to look for in src/)" >&2
+    exit 1
+fi
+echo "build-pdf: Overfull \\hbox > 10pt: 0"
 mv book.pdf linux-inside.pdf
 echo "build-pdf: $BUILD/linux-inside.pdf"

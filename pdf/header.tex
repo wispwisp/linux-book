@@ -5,10 +5,10 @@
 \newfontfamily\cyrillicfonttt[Scale=0.85,RawFeature={-calt}]{JetBrains Mono}
 \newfontfamily\cyrillicfontsf{DejaVu Sans}
 \usepackage{fvextra}
-\fvset{breaklines,breakanywhere}
+\fvset{breaklines,breakanywhere,breaknonspaceingroup}
 \AtBeginDocument{%
   \ifcsname Highlighting\endcsname
-    \RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines,breakanywhere}%
+    \RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines,breakanywhere,breaknonspaceingroup}%
   \fi}
 \usepackage{etoolbox}
 \AtBeginEnvironment{longtable}{\small}

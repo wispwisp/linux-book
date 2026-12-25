@@ -28,5 +28,38 @@ local function check(s)
 end
 
 function Str(el) check(el.text) end
-function Code(el) check(el.text) end
+-- Inline code is typeset as \texttt with break opportunities after
+-- / _ . - : , before a capital after a lowercase letter, and every 10
+-- characters inside long unbroken tokens. Looks identical, but can wrap.
+local special = {
+  ["\\"] = "\\textbackslash{}", ["{"] = "\\{", ["}"] = "\\}",
+  ["$"] = "\\$", ["&"] = "\\&", ["#"] = "\\#", ["^"] = "\\^{}",
+  ["_"] = "\\_", ["%"] = "\\%", ["~"] = "\\textasciitilde{}",
+  ["<"] = "\\textless{}", [">"] = "\\textgreater{}", ["|"] = "\\textbar{}",
+  ["'"] = "\\textquotesingle{}", ["`"] = "\\textasciigrave{}",
+  ['"'] = "\\textquotedbl{}", ["-"] = "{-}", [" "] = "\\ ",
+}
+local after = { ["/"] = true, ["_"] = true, ["."] = true, ["-"] = true,
+                ["("] = true, [","] = true, ["="] = true, [":"] = true }
+
+function Code(el)
+  check(el.text)
+  if #el.classes > 0 then return nil end
+  local out, run, prev = {}, 0, ""
+  for _, c in utf8.codes(el.text) do
+    local ch = utf8.char(c)
+    if prev:match("%l") and ch:match("%u") then
+      out[#out + 1] = "\\allowbreak{}"; run = 0
+    end
+    out[#out + 1] = special[ch] or ch
+    run = run + 1
+    if after[ch] then
+      out[#out + 1] = "\\allowbreak{}"; run = 0
+    elseif run >= 10 and ch ~= " " then
+      out[#out + 1] = "\\allowbreak{}"; run = 0
+    end
+    prev = ch
+  end
+  return pandoc.RawInline("latex", "\\texttt{" .. table.concat(out) .. "}")
+end
 function RawBlock(el) check(el.text) end

@@ -46,3 +46,5 @@ ASCII-схема:
 ### Лабораторная работа 1
 
 Текст.
+
+Третье звено --- ассемблерный код входа `entry_SYSCALL_64` в файле `arch/x86/entry/entry_64.S`, а за ним `__x64_sys_openat_with_a_very_long_identifier_name` и путь `/home/user/workspace/examples/03-syscalls/very/deep/nested/directory/file_name_with_underscores.c` с `CONFIG_ARCH_HAS_SYSCALL_WRAPPER::LongCamelCaseIdentifierWithoutSeparators`.
