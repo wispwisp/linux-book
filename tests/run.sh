@@ -33,8 +33,8 @@ if command -v mutool >/dev/null; then
         ok "long code line present in PDF"; else fail "long code line present in PDF"; fi
 fi
 
-if ! grep -q 'Overfull .hbox' "$BUILD_DIR/book.log"; then
-    ok "no Overfull hbox (long code line wrapped)"; else fail "no Overfull hbox (long code line wrapped)"; grep 'Overfull .hbox' "$BUILD_DIR/book.log" | head -3; fi
+if [ -f "$BUILD_DIR/book.log" ] && ! grep -q 'Overfull .hbox' "$BUILD_DIR/book.log"; then
+    ok "no Overfull hbox (long code line wrapped)"; else fail "no Overfull hbox (long code line wrapped; book.log missing or has Overfull)"; grep 'Overfull .hbox' "$BUILD_DIR/book.log" 2>/dev/null | head -3; fi
 
 # 4. bad glyph fails
 out="$(BUILD_DIR="$ROOT/build/test-bad" "$ROOT/scripts/build-pdf.sh" --summary "$FX/SUMMARY-bad-glyph.md" 2>&1)"; rc=$?

@@ -37,14 +37,14 @@ if [ ! -x "$CACHE/tools/apk.static" ]; then
     echo "setup: fetching apk.static"
     base=https://dl-cdn.alpinelinux.org/alpine/latest-stable/main/x86_64
     tmp="$(mktemp -d)"
+    trap 'rm -rf "$tmp"' EXIT
     pkg="$(curl -fsSL "$base/" | grep -o 'apk-tools-static-[0-9][^"]*\.apk' | sort -uV | tail -n1)"
+    [ -n "$pkg" ] || { echo "setup: apk-tools-static not found in index" >&2; exit 1; }
     curl -fsSL -o "$tmp/pkg.apk" "$base/$pkg"
-    # .apk is concatenated gzip streams; tar reads the data stream and warns about the signature one
-    tar -xzf "$tmp/pkg.apk" -C "$tmp" 2>/dev/null || [ -n "$(find "$tmp" -name apk.static)" ]
-    f="$(find "$tmp" -name apk.static | head -n1)"
-    [ -n "$f" ] || { echo "setup: apk.static not found in package" >&2; exit 1; }
-    install -m755 "$f" "$CACHE/tools/apk.static"
-    rm -rf "$tmp"
+    # tar prints harmless "unknown extended header keyword" notices (exit 0); real errors fail the script
+    tar -xzf "$tmp/pkg.apk" -C "$tmp" sbin/apk.static 2>/dev/null
+    "$tmp/sbin/apk.static" --version >/dev/null
+    install -m755 "$tmp/sbin/apk.static" "$CACHE/tools/apk.static"
 fi
 "$CACHE/tools/apk.static" --version
 echo "setup: done"
