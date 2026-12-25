@@ -25,7 +25,12 @@ if ! grep -q '{{#include' "$BUILD_DIR/book.md" && grep -q 'hello.c' "$BUILD_DIR/
     ok "includes expanded"; else fail "includes expanded"; fi
 if grep -q '\\part{Тест}' "$BUILD_DIR/book.md" && ! grep -q 'Черновик' "$BUILD_DIR/book.md"; then
     ok "part title emitted, draft skipped"; else fail "part title emitted, draft skipped"; fi
+if grep -q 'stepcounter{chapter}' "$BUILD_DIR/book.md"; then
+    ok "numbered draft keeps its chapter number"; else fail "numbered draft keeps its chapter number"; fi
 if ! grep -q 'part-2/05-x.md' "$BUILD_DIR/book.tex"; then ok "chapter link not left as hyperlink"; else fail "chapter link not left as hyperlink"; fi
+if grep -q '\\chapter\*{Предисловие}' "$BUILD_DIR/book.tex" && grep -q 'addcontentsline{toc}{chapter}{Предисловие}' "$BUILD_DIR/book.tex" \
+   && grep -q '^\\chapter{Хорошая' "$BUILD_DIR/book.tex" && grep -q '^# a shell comment' "$BUILD_DIR/book.md"; then
+    ok "affix chapter unnumbered (in TOC), numbered chapter stays numbered"; else fail "affix chapter unnumbered (in TOC), numbered chapter stays numbered"; fi
 if grep -q 'breaklines' "$BUILD_DIR/book.tex"; then ok "code line breaking enabled"; else fail "code line breaking enabled"; fi
 if command -v mutool >/dev/null; then
     # long 150-char line must be fully present and wrapped (not clipped)

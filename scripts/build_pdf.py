@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Assemble a single Markdown file for pandoc from an mdBook SUMMARY.md.
 
-Handles part titles (# Part ...), draft chapters ([Title]()) and mdBook
-{{#include}} directives (whole file, START:END ranges, anchors).
+Handles part titles (# Part ...), draft chapters ([Title]()), affix
+(prefix/suffix) chapters written without a list marker, which mdBook leaves
+unnumbered, and mdBook {{#include}} directives (whole file, START:END ranges,
+anchors).
 """
 import argparse
 import os
@@ -50,6 +52,32 @@ def resolve_include(spec, base_dir):
     return "\n".join(selected)
 
 
+FENCE_RE = re.compile(r"^\s*(```+|~~~+)")
+HEADING_RE = re.compile(r"^(#{1,6})\s+(.*?)\s*$")
+
+
+def unnumber_headings(text):
+    """Mark every ATX heading outside code blocks as {.unnumbered}.
+
+    pandoc then emits \\chapter*/\\section* plus a TOC entry, so an mdBook
+    affix chapter (e.g. the preface) does not consume a chapter number.
+    """
+    out, fence = [], None
+    for line in text.split("\n"):
+        m = FENCE_RE.match(line)
+        if m:
+            if fence is None:
+                fence = m.group(1)[:3]
+            elif m.group(1).startswith(fence):
+                fence = None
+        elif fence is None:
+            h = HEADING_RE.match(line)
+            if h and not h.group(2).endswith("}"):
+                line = f"{h.group(1)} {h.group(2)} {{.unnumbered}}"
+        out.append(line)
+    return "\n".join(out)
+
+
 def expand_includes(text, base_dir, depth=0):
     if depth > 8:
         sys.exit("build_pdf: include nesting too deep")
@@ -89,12 +117,18 @@ def main():
             continue
         target = m.group(2).strip()
         if not target:
-            continue  # draft chapter
+            # draft chapter: mdBook still gives a numbered draft its number,
+            # so keep the PDF chapter numbers in step with the site
+            if re.match(r"^\s*[-*]\s", line):
+                out.append("```{=latex}\n\\stepcounter{chapter}\n```\n")
+            continue
         path = os.path.join(root, target)
         if not os.path.isfile(path):
             sys.exit(f"build_pdf: chapter not found: {path}")
         text = "\n".join(read_lines(path))
         text = expand_includes(text, os.path.dirname(path))
+        if not re.match(r"^\s*[-*]\s", line):
+            text = unnumber_headings(text)  # affix chapter: unnumbered in mdBook
         out.append(text.rstrip("\n") + "\n")
 
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)

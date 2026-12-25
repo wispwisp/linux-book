@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Usage: check.sh [NN]
-# Without NN: all non-draft chapters from src/SUMMARY.md and all examples.
+# Without NN: all non-draft chapters from src/SUMMARY.md and their examples
+# (examples/<chapter file name without .md>/).
 # Exit != 0 if steps 1-5 fail; spelling (step 6) only warns.
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -9,8 +10,8 @@ NN="${1:-}"
 fail=0
 mkdir -p build
 
-# chapters (non-draft links in SUMMARY.md)
-mapfile -t ALL < <(grep -oP '^\s*[-*]\s*\[[^]]*\]\(\K[^)]+(?=\))' src/SUMMARY.md | sed 's|^|src/|')
+# chapters (non-draft links in SUMMARY.md: numbered `- [..](..)` and affix `[..](..)`)
+mapfile -t ALL < <(grep -oP '^\s*(?:[-*]\s*)?\[[^]]*\]\(\K[^)]+(?=\))' src/SUMMARY.md | sed 's|^|src/|')
 CH=()
 for f in "${ALL[@]}"; do
     b="$(basename "$f")"
@@ -26,7 +27,9 @@ if [ ${#CH[@]} -gt 0 ]; then
 fi
 
 echo "== 2. examples"
-for d in examples/${NN:+$NN-}*/; do
+# only examples of chapters active in SUMMARY.md (drafts/blocked chapters are skipped)
+for f in "${CH[@]}"; do
+    d="examples/$(basename "$f" .md)"
     [ -f "$d/Makefile" ] || continue
     make -C "$d" all && make -C "$d" test || fail=1
 done
