@@ -32,7 +32,7 @@
 - [VFS](part-5-io/14-vfs.md)
 - [Файловые системы](part-5-io/15-filesystems.md)
 - [Модели ввода-вывода](part-5-io/16-io-models.md)
-- [Блочный уровень]()
+- [Блочный уровень](part-5-io/17-block-layer.md)
 
 # Часть VI. Ядро и железо
 
