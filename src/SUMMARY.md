@@ -14,7 +14,7 @@
 - [Процессы](part-2-processes/05-processes.md)
 - [Потоки](part-2-processes/06-threads.md)
 - [Планировщик](part-2-processes/07-scheduler.md)
-- [Сигналы]()
+- [Сигналы](part-2-processes/08-signals.md)
 
 # Часть III. Память
 
