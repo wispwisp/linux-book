@@ -20,7 +20,7 @@
 
 - [Виртуальная память](part-3-memory/09-virtual-memory.md)
 - [Аллокаторы памяти](part-3-memory/10-allocators.md)
-- [Page cache, swap и reclaim]()
+- [Page cache, swap и reclaim](part-3-memory/11-page-cache-reclaim.md)
 
 # Часть IV. Синхронизация и IPC
 
