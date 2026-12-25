@@ -1,6 +1,6 @@
 # Summary
 
-[Предисловие]()
+[Предисловие](part-1-foundation/00-preface.md)
 
 # Часть I. Фундамент
 
