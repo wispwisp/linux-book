@@ -1,0 +1,23 @@
+---
+title: "Linux изнутри"
+subtitle: "Устройство ядра и системы"
+documentclass: book
+classoption:
+  - a4paper
+  - 11pt
+  - openany
+geometry:
+  - margin=2.5cm
+mainfont: DejaVu Serif
+sansfont: DejaVu Sans
+monofont: JetBrains Mono
+monofontoptions:
+  - Scale=0.85
+  - RawFeature=-calt
+toc: true
+toc-depth: 2
+numbersections: true
+colorlinks: true
+linkcolor: black
+urlcolor: blue
+---

@@ -1,0 +1,14 @@
+[book]
+title = "Linux изнутри"
+language = "ru"
+src = "src"
+
+[build]
+build-dir = "book"
+create-missing = false
+
+[output.html]
+git-repository-url = ""
+
+[output.html.search]
+enable = true

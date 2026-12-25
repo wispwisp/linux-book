@@ -1,0 +1,15 @@
+\usepackage{polyglossia}
+\setmainlanguage{russian}
+\setotherlanguage{english}
+\newfontfamily\cyrillicfont{DejaVu Serif}
+\newfontfamily\cyrillicfonttt[Scale=0.85,RawFeature={-calt}]{JetBrains Mono}
+\newfontfamily\cyrillicfontsf{DejaVu Sans}
+\usepackage{fvextra}
+\fvset{breaklines,breakanywhere}
+\AtBeginDocument{%
+  \ifcsname Highlighting\endcsname
+    \RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines,breakanywhere}%
+  \fi}
+\usepackage{etoolbox}
+\AtBeginEnvironment{longtable}{\small}
+\setlength{\emergencystretch}{3em}
