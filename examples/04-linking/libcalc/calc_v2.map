@@ -1,0 +1,9 @@
+/* Version script of libcalc 2.0: CALC_2.0 inherits from CALC_1.0. */
+CALC_1.0 {
+	global: calc;
+	local: *;
+};
+
+CALC_2.0 {
+	global: calc;
+} CALC_1.0;

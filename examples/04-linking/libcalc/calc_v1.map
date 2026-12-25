@@ -1,0 +1,5 @@
+/* Version script of libcalc 1.0: export calc() as CALC_1.0, hide the rest. */
+CALC_1.0 {
+	global: calc;
+	local: *;
+};
