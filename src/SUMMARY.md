@@ -12,7 +12,7 @@
 # Часть II. Процессы
 
 - [Процессы](part-2-processes/05-processes.md)
-- [Потоки]()
+- [Потоки](part-2-processes/06-threads.md)
 - [Планировщик]()
 - [Сигналы]()
 
