@@ -4,7 +4,7 @@
 
 # Часть I. Фундамент
 
-- [Архитектура Linux]()
+- [Архитектура Linux](part-1-foundation/01-architecture.md)
 - [Загрузка системы]()
 - [Системные вызовы](part-1-foundation/03-syscalls.md)
 - [Компоновка и библиотеки]()
