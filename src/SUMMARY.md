@@ -45,7 +45,7 @@
 
 - [Права, capabilities, LSM, seccomp](part-7-isolation/22-security.md)
 - [Namespaces и cgroups v2](part-7-isolation/23-namespaces-cgroups.md)
-- [Трассировка и наблюдаемость]()
+- [Трассировка и наблюдаемость](part-7-isolation/24-tracing.md)
 
 # Часть VIII. Программы в системе
 
