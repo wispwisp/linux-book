@@ -1734,8 +1734,8 @@ void raw_irqentry_exit_cond_resched(void)
   вытеснение (`preempt_count()` равен нулю) и задачу пора сменить,
   `preempt_schedule_irq()` переключает задачи прямо здесь — так
   выполняется вытеснение кода ядра. Ядро нашей машины собрано с
-  `CONFIG_PREEMPT_DYNAMIC`, и режим вытеснения (`none`, `voluntary`,
-  `full`, `lazy`) выбирается при загрузке; через static call
+  `CONFIG_PREEMPT_DYNAMIC`, и режим вытеснения выбирается при загрузке
+  (на x86-64 в 7.0 — `full` или `lazy`, см. главу 7); через static call
   `irqentry_exit_cond_resched` указывает либо на эту функцию, либо на
   пустую.
 - **Возврат в код, где прерывания были запрещены.** Такое возможно для

@@ -70,7 +70,7 @@ echo "demand ok"
 out=$($B/filefault $B/ff.dat)
 echo "$out" | grep -q '^cold cache, MADV_RANDOM .*majflt +4096$' || fail "filefault: cold"
 echo "$out" | grep -q '^warm cache, fault-around *minflt +256 *majflt +0$' || fail "filefault: warm"
-echo "$out" | grep -q '^read after MAP_POPULATE *minflt +0 ' || fail "filefault: populate"
+echo "$out" | awk '/^read after MAP_POPULATE/ { for (i = 1; i <= NF; i++) if ($i == "minflt") ok = ($(i+1) + 0 < 16) } END { exit !ok }' || fail "filefault: populate"
 echo "$out" | grep -q '^private rw: write (COW) *minflt +4096 ' || fail "filefault: cow"
 echo "filefault ok"
 

@@ -55,7 +55,7 @@ if command -v hunspell >/dev/null; then
     out="build/spelling-${NN:-all}.txt"
     : > "$out"
     for f in "${CH[@]}"; do
-        python3 scripts/chapter_stats.py --text "$f" | hunspell -l -d "$dicts" -p pdf/dictionary.txt >> "$out" 2>/dev/null
+        python3 scripts/chapter_stats.py --text "$f" | LC_ALL=C.UTF-8 hunspell -i utf-8 -l -d "$dicts" -p pdf/dictionary.txt >> "$out" 2>/dev/null
     done
     sort -u "$out" -o "$out"
     echo "check: $(wc -l < "$out") unknown words, see $out"

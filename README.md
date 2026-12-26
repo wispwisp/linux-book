@@ -5,7 +5,7 @@
 ## Где читать
 
 - Сайт: GitHub Pages этого репозитория.
-- PDF: `linux-inside.pdf` рядом с сайтом (ссылка вида `<адрес сайта>/linux-inside.pdf`), а также артефакт workflow `book`.
+- PDF: `linux-inside.pdf` рядом с сайтом (ссылка вида `<адрес сайта>/linux-inside.pdf`), а также артефакт workflow `linux-inside-pdf`.
 
 ## Сборка локально
 
@@ -14,7 +14,7 @@
 ```sh
 sudo apt install pandoc texlive-xetex texlive-lang-cyrillic texlive-latex-extra \
     fonts-dejavu fonts-jetbrains-mono hunspell hunspell-ru gcc make universal-ctags cscope \
-    linux-source linux-headers-$(uname -r) nodejs npm
+    linux-source linux-headers-$(uname -r) nodejs npm mupdf-tools qemu-system-x86
 ```
 
 mdBook 0.4.52 ставится бинарником с https://github.com/rust-lang/mdBook/releases.

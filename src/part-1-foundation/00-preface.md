@@ -222,6 +222,25 @@ kernel.org, до изменений дистрибутива).
 версией системы: модуль с ошибкой может обрушить ядро, и лучше, чтобы
 это было ядро, которое не жалко перезагрузить.
 
+На машине с включённым UEFI Secure Boot ядро Ubuntu загружает только
+подписанные модули: в этом режиме включается проверка подписей
+(`module.sig_enforce`, файл `/sys/module/module/parameters/sig_enforce`
+показывает `Y`), и неподписанный `.ko` из лабораторной `insmod`
+отвергнет. Модули из книги тогда нужно подписать собственным ключом,
+сертификат которого зарегистрирован как MOK (Machine Owner Key, ключ
+владельца машины, которому доверяет загрузчик shim). Как это сделать
+через `mokutil --import` и `sign-file`, разобрано в главе 20, в разделе
+«Подписи модулей». В виртуальной машине без Secure Boot этот шаг
+не нужен.
+
+Часть примеров требует от окружения больше, чем дают обычные
+контейнеры. Профиль seccomp, с которым Docker и похожие системы
+запускают контейнер, по умолчанию запрещает ряд системных вызовов:
+`io_uring_setup()` (io_uring в главе 16), `perf_event_open()` и `bpf()`
+(perf и eBPF в главе 24), создание namespace через `unshare()` и
+`clone()` с флагами `CLONE_NEW*` (глава 23). Эти примеры запускаются
+на обычной машине или в виртуальной машине, где таких ограничений нет.
+
 ### Пакеты
 
 Для примеров и лабораторных работ нужен такой набор пакетов:
@@ -233,7 +252,8 @@ sudo apt install build-essential gdb strace ltrace valgrind \
     file less curl manpages-dev manpages-posix-dev \
     libcap-dev libseccomp-dev liburing-dev libnuma-dev \
     universal-ctags cscope \
-    rpm debhelper devscripts fakeroot lintian elfutils patchelf musl-tools
+    rpm debhelper devscripts fakeroot lintian elfutils patchelf musl-tools \
+    qemu-system-x86
 ```
 
 Разберём, зачем нужна каждая группа, чтобы было понятно, без чего можно
@@ -274,6 +294,9 @@ sudo apt install build-essential gdb strace ltrace valgrind \
   `patchelf`, `musl-tools` — сборка и разбор пакетов deb и rpm, работа
   с ELF-файлами и альтернативная библиотека C musl. Они нужны в главах 4
   и 25.
+- `qemu-system-x86` — эмулятор машины x86-64. В главе 2 мы загружаем
+  в нём собранное ядро с собственным initramfs и смотрим загрузку от
+  первой строки до PID 1, не трогая ядро хоста.
 
 Пакетный менеджер `apk` из Alpine Linux в Ubuntu не входит; его
 статически собранную версию скачивает скрипт подготовки.
@@ -284,8 +307,13 @@ sudo apt install build-essential gdb strace ltrace valgrind \
 ```sh
 sudo apt install pandoc texlive-xetex texlive-lang-cyrillic texlive-latex-extra \
     fonts-dejavu fonts-jetbrains-mono hunspell hunspell-ru gcc make universal-ctags cscope \
-    linux-source linux-headers-$(uname -r) nodejs npm
+    linux-source linux-headers-$(uname -r) nodejs npm mupdf-tools qemu-system-x86
 ```
+
+Пакет `mupdf-tools` даёт утилиту `mutool`, которой тесты конвейера
+(`tests/run.sh`) проверяют текст собранного PDF; `qemu-system-x86` повторён
+здесь, чтобы один список из `README.md` покрывал и сборку, и проверку
+лабораторной главы 2.
 
 Кроме них, для сайта нужен mdBook 0.4.52: он ставится готовым бинарным
 файлом со страницы выпусков проекта на GitHub. Для чтения книги
