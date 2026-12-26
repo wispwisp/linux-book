@@ -1,0 +1,9 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: greet
+Source: examples/25-packages/greet
+
+Files: *
+Copyright: 2026 Linux Inside Book
+License: MIT
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software, to deal in the software without restriction.

@@ -1,0 +1,11 @@
+Package: greet
+Version: @VERSION@
+Architecture: amd64
+Maintainer: Linux Inside Book <book@example.org>
+Installed-Size: @SIZE@
+Depends: libc6 (>= 2.34)
+Section: misc
+Priority: optional
+Description: print a greeting read from /etc/greet.conf
+ A tiny example package for the chapter about packages.
+ It ships one program and one configuration file (a conffile).

@@ -1,0 +1,3 @@
+#!/bin/sh
+# apk runs it after an upgrade with the new and the old version.
+echo "greet post-upgrade: $*"

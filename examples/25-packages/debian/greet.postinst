@@ -1,0 +1,9 @@
+#!/bin/sh
+# Maintainer script of the dpkg-buildpackage variant. debhelper replaces
+# the #DEBHELPER# line with generated snippets.
+set -e
+echo "greet.postinst: $*"
+
+#DEBHELPER#
+
+exit 0

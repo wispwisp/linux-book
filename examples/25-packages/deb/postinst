@@ -1,0 +1,13 @@
+#!/bin/sh
+# Maintainer script: dpkg runs it with the action as $1.
+set -e
+echo "greet.postinst: $*"
+# DPKG_ROOT is set when dpkg works on another root without chroot.
+if [ "$1" = configure ]; then
+	mkdir -p "${DPKG_ROOT:-}/var/lib/greet"
+	if [ -z "${2:-}" ]; then
+		echo "greet.postinst: first installation"
+	else
+		echo "greet.postinst: upgrade from $2"
+	fi
+fi

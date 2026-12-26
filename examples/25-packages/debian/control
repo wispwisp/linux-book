@@ -1,0 +1,14 @@
+Source: greet
+Section: misc
+Priority: optional
+Maintainer: Linux Inside Book <book@example.org>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+
+Package: greet
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: print a greeting read from /etc/greet.conf
+ A tiny example package for the chapter about packages.
+ This one is built from source with dpkg-buildpackage and debhelper.

@@ -1,0 +1,17 @@
+#!/usr/bin/make -f
+# debian/rules is a makefile; dh runs the standard sequence of debhelper
+# commands for every target (build, binary, clean, ...).
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+
+# Version of the upstream part, e.g. 1.0 from 1.0-1.
+include /usr/share/dpkg/pkg-info.mk
+
+%:
+	dh $@
+
+# Pass extra variables to the upstream Makefile.
+override_dh_auto_build:
+	dh_auto_build -- VERSION=$(DEB_VERSION_UPSTREAM)
+
+override_dh_auto_install:
+	dh_auto_install -- PREFIX=/usr VERSION=$(DEB_VERSION_UPSTREAM)

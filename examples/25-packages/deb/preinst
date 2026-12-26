@@ -1,0 +1,4 @@
+#!/bin/sh
+# Maintainer script: dpkg runs it with the action as $1.
+set -e
+echo "greet.preinst: $*"

@@ -1,0 +1,47 @@
+# Packages of the local apt repository, one stanza per package.
+# mkrepo.sh turns every stanza into a tiny Architecture: all .deb.
+Package: libgreet
+Version: 1.0-1
+Description: greeting library, old ABI
+
+Package: libgreet
+Version: 2.0-1
+Breaks: oldtool (<< 2.0)
+Description: greeting library, new ABI
+
+Package: oldtool
+Version: 1.0-1
+Depends: libgreet
+Description: a tool that does not work with libgreet 2.0
+
+Package: oldtool
+Version: 2.0-1
+Depends: libgreet (>= 2.0)
+Description: the tool, updated for libgreet 2.0
+
+Package: lighttpd
+Version: 1.4-1
+Provides: httpd
+Conflicts: httpd
+Description: one web server
+
+Package: nginx-light
+Version: 1.28-1
+Provides: httpd
+Conflicts: httpd
+Description: another web server
+
+Package: webapp
+Version: 3.0-1
+Depends: libgreet (>= 2.0), nginx-light | httpd
+Recommends: webapp-doc
+Suggests: webapp-extras
+Description: a web application
+
+Package: webapp-doc
+Version: 3.0-1
+Description: documentation for webapp
+
+Package: webapp-extras
+Version: 3.0-1
+Description: optional extras for webapp

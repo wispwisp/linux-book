@@ -1,0 +1,8 @@
+#!/bin/sh
+# Maintainer script: dpkg runs it with the action as $1.
+set -e
+echo "greet.postrm: $*"
+# "purge" removes what the package created itself, not only its files.
+if [ "$1" = purge ]; then
+	rm -rf "${DPKG_ROOT:-}/var/lib/greet"
+fi
