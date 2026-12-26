@@ -39,7 +39,7 @@
 - [Прерывания и отложенная работа](part-6-hardware/18-interrupts.md)
 - [Время и таймеры](part-6-hardware/19-time.md)
 - [Модули и драйверы](part-6-hardware/20-modules-drivers.md)
-- [Сетевой стек]()
+- [Сетевой стек](part-6-hardware/21-networking.md)
 
 # Часть VII. Изоляция и наблюдаемость
 
