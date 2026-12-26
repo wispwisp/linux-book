@@ -28,7 +28,7 @@
 | 19 | Время и таймеры | done | 15630 | 4 | 8d2256a | w=1/4 f=0/2 r=0/2 |
 | 20 | Модули и драйверы | done | 14603 | 4 | 7d104ef | w=1/4 f=0/2 r=0/2 |
 | 21 | Сетевой стек | done | 16933 | 5 | ac8ad2b | w=1/4 f=0/2 r=0/2 |
-| 22 | Права, capabilities, LSM, seccomp | done | 14320 | 4 | | w=1/4 f=0/2 r=0/2 |
-| 23 | Namespaces и cgroups v2 | todo | | | | |
+| 22 | Права, capabilities, LSM, seccomp | done | 14320 | 4 | ea3df50 | w=1/4 f=0/2 r=0/2 |
+| 23 | Namespaces и cgroups v2 | done | 15148 | 4 | | w=1/4 f=0/2 r=0/2 |
 | 24 | Трассировка и наблюдаемость | todo | | | | |
 | 25 | Пакеты и пакетные менеджеры | todo | | | | |
